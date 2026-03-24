@@ -35,15 +35,6 @@ typedef struct noForma{
     struct noForma *prox;
 }FormaAssinatura;
 
-//Lista estatica de generos
-typedef struct {
-    int codigo_genero;
-    char nome_genero[50];
-    Livro *raiz_livros;
-
-} Genero;
-
-
 //arvore binaria livros 
 typedef struct noLivro{
     char ISBN[20];
@@ -54,5 +45,17 @@ typedef struct noLivro{
     char edicao[20];
     struct noLivro *esq, *dir;
 } Livro;
+
+//Lista estatica de generos
+typedef struct {
+    int codigo_genero;
+    char nome_genero[50];
+    Livro *raiz_livros;
+
+} Genero;
+
+
+//arvore binaria livros 
+
 
 #endif 
