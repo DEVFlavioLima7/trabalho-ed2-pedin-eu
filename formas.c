@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-FormaAssinatura* criarNoForma(int codigo_forma, int num_livros_mensais, int num_generos_mensais, char generos_escolhidos[], char tipo_encarnacao[], float valor_mensal, float valor_anual) {
+FormaAssinatura* criarNoForma(int codigo_forma, int num_livros_mensais, int num_generos_mensais, char generos_escolhidos[], char tipo_encarnacao[], float valor_mensal, float valor_anual){
 
     FormaAssinatura* novo = (FormaAssinatura*)malloc(sizeof(FormaAssinatura));
     

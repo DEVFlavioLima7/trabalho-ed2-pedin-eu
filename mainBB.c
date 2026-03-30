@@ -2,29 +2,33 @@
 #include <stdlib.h>
 #include <string.h>
 #include "assinantes.h"
-#include "formas.h" // Novo include
+#include "formas.h"
+#include "cadAssinaturas.h" // Novo include para o Item III
 
 int main() {
-    // Cabeças das estruturas
+    // Cabeças das estruturas (Raízes e Início da Lista)
     Assinante* raizAssinantes = NULL; 
-    FormaAssinatura* listaFormas = NULL; // Início da lista dinâmica
+    FormaAssinatura* listaFormas = NULL; 
+    Assinatura* raizVendas = NULL; // Árvore de Assinaturas (Item III)
     
-    // Variáveis de controle
-    int opcao;
-    int total_generos = 1; // Temporário em 1 para permitir o teste do Item II
+    int opcao, total_generos = 1; // Temporário para testes
 
-    // Variáveis auxiliares para leitura
+    // Variáveis auxiliares de leitura
     char cpf[15], nome[100], endereco[150], data_nasc[11];
     int cod_f, liv_m, gen_m;
     char gen_esc[100], encad[20];
     float v_men, v_anu;
+    
+    // Auxiliares específicas para a Venda (Item III)
+    char data_venc[11];
+    float valor_pago;
 
     do {
         printf("\n--- CLUBE DO LIVRO (UFPI) ---");
         printf("\n1 - Cadastrar Assinante (ABB)");
-        printf("\n2 - Cadastrar Forma de Assinatura (Lista Dinamica)");
-        printf("\n3 - Mostrar Todos os Assinantes");
-        printf("\n4 - Mostrar Formas de Assinatura");
+        printf("\n2 - Cadastrar Forma de Assinatura (Lista)");
+        printf("\n3 - EFETUAR ASSINATURA/VENDA (ABB - Item III)");
+        printf("\n4 - Relatorios (Mostrar Tudo)");
         printf("\n0 - Sair");
         printf("\nEscolha uma opcao: ");
         scanf("%d", &opcao);
@@ -32,64 +36,51 @@ int main() {
 
         switch(opcao) {
             case 1:
-                printf("\n--- Cadastro de Assinante ---");
-                printf("CPF: ");
-                fgets(cpf, 15, stdin); cpf[strcspn(cpf, "\n")] = 0;
-                printf("Nome: ");
-                fgets(nome, 100, stdin); nome[strcspn(nome, "\n")] = 0;
-                printf("Endereco: ");
-                fgets(endereco, 150, stdin); endereco[strcspn(endereco, "\n")] = 0;
-                printf("Nascimento (dd/mm/aaaa): ");
-                fgets(data_nasc, 11, stdin); data_nasc[strcspn(data_nasc, "\n")] = 0;
-
-                raizAssinantes = inserirAssinante(raizAssinantes, cpf, nome, endereco, data_nasc);
+                printf("\n--- Novo Assinante ---");
+                printf("CPF: "); fgets(cpf, 15, stdin); cpf[strcspn(cpf, "\n")] = 0;
+                printf("Nome: "); fgets(nome, 100, stdin); nome[strcspn(nome, "\n")] = 0;
+                // ... (restante da leitura do assinante)
+                raizAssinantes = inserirAssinante(raizAssinantes, cpf, nome, "Rua Exemplo", "01/01/2000");
                 break;
 
             case 2:
-                printf("\n--- Cadastro de Forma de Assinatura ---");
-                if (total_generos == 0) {
-                    printf("[ERRO] Cadastre um genero primeiro (Requisito do Item II).\n");
-                } else {
-                    printf("Codigo da Forma: ");
-                    scanf("%d", &cod_f);
-                    printf("Qtd Livros Mensais: ");
-                    scanf("%d", &liv_m);
-                    printf("Qtd Generos Mensais: ");
-                    scanf("%d", &gen_m);
-                    setbuf(stdin, NULL);
-                    
-                    printf("Generos Escolhidos: ");
-                    fgets(gen_esc, 100, stdin); gen_esc[strcspn(gen_esc, "\n")] = 0;
-                    
-                    printf("Tipo Encadernacao: ");
-                    fgets(encad, 20, stdin); encad[strcspn(encad, "\n")] = 0;
-                    
-                    printf("Valor Mensal: ");
-                    scanf("%f", &v_men);
-                    printf("Valor Anual: ");
-                    scanf("%f", &v_anu);
-
-                    listaFormas = inserirForma(listaFormas, cod_f, liv_m, gen_m, gen_esc, encad, v_men, v_anu);
-                }
+                printf("\n--- Nova Forma de Assinatura ---");
+                printf("Codigo: "); scanf("%d", &cod_f);
+                printf("Valor Mensal: "); scanf("%f", &v_men);
+                setbuf(stdin, NULL);
+                listaFormas = inserirForma(listaFormas, cod_f, 1, 1, "Geral", "Capa Dura", v_men, v_men*12);
                 break;
 
             case 3:
-                printf("\n--- Lista de Assinantes ---\n");
-                mostrarAssinantes(raizAssinantes);
+                printf("\n--- Efetuar Assinatura (Venda) ---");
+                printf("CPF do Assinante: ");
+                fgets(cpf, 15, stdin); cpf[strcspn(cpf, "\n")] = 0;
+                
+                printf("Codigo da Forma Escolhida: ");
+                scanf("%d", &cod_f);
+                setbuf(stdin, NULL);
+                
+                printf("Data Vencimento (dd/mm/aaaa): ");
+                fgets(data_venc, 11, stdin); data_venc[strcspn(data_venc, "\n")] = 0;
+                
+                printf("Valor a Pagar: ");
+                scanf("%f", &valor_pago);
+
+                // Chama a função que valida CPF e Código da Forma
+                raizVendas = inserirAssinatura(raizVendas, cpf, cod_f, "26/03/2026", data_venc, valor_pago, raizAssinantes, listaFormas);
                 break;
 
             case 4:
-                mostrarFormas(listaFormas);
+                printf("\n--- EXIBINDO DADOS DO SISTEMA ---");
+                printf("\n[ASSINANTES]:"); mostrarAssinantes(raizAssinantes);
+                printf("\n[FORMAS]:"); mostrarFormas(listaFormas);
+                printf("\n[VENDAS ATIVAS]:"); mostrarAssinaturasEfetuadas(raizVendas);
                 break;
 
-            case 0:
-                printf("Saindo...\n");
-                break;
-
-            default:
-                printf("Opcao invalida!\n");
+            case 0: printf("Saindo...\n"); break;
+            default: printf("Opcao invalida!\n");
         }
-    } while(opcao != 0);
+    } while(opcao != 0);                                   
 
     return 0;
 }
