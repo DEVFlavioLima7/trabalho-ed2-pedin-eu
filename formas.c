@@ -64,3 +64,12 @@ void mostrarFormas(FormaAssinatura* inicio) {
         }
     }
 }
+
+void liberarFormas(FormaAssinatura* lista) {
+    FormaAssinatura* atual = lista;
+    while (atual != NULL) {
+        FormaAssinatura* temp = atual;
+        atual = atual->prox;
+        free(temp); // Libera o nó atual da lista encadeada
+    }
+}

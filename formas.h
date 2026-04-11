@@ -10,5 +10,7 @@ FormaAssinatura* inserirForma(FormaAssinatura* inicio, int codigo_forma, int num
 
 void mostrarFormas(FormaAssinatura* inicio);
 
+void liberarFormas(FormaAssinatura* lista);
+
 #endif
 

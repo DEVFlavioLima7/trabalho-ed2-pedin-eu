@@ -10,6 +10,14 @@ Assinante* inserirAssinante(Assinante* raiz, char cpf[], char nome[], char ender
 
 void mostrarAssinantes(Assinante* raiz);
 
+// Protótipo da remoção real do nó na árvore
+Assinante* removerNoAssinante(Assinante* raiz, char cpf[]);
+
+// Protótipo da função com a trava de segurança (Item xv)
+Assinante* removerAssinanteComTrava(Assinante* raizAssinantes, Assinatura* raizVendas, char cpf[]);
+
+void liberarAssinantesABB(Assinante* raiz);
+
 #endif
 
 
